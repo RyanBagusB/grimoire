@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "dev:https": "node src/server/server.js --dev",
     "build": "next build --webpack",
     "start": "next start",
     "start:https": "node src/server/server.js",

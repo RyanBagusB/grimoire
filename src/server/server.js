@@ -5,7 +5,7 @@ const os = require("os");
 const next = require("next");
 const bonjour = require("bonjour")();
 
-const dev = false;
+const dev = process.argv.includes("--dev");
 const app = next({ dev });
 const handle = app.getRequestHandler();
 
@@ -40,6 +40,7 @@ app
     const localIP = getLocalIP();
 
     console.log("Starting Grimoire...\n");
+    console.log(`- Mode:\t\t${dev ? "development" : "production"}`);
 
     const server = https.createServer(httpsOptions, (req, res) => {
       handle(req, res);
